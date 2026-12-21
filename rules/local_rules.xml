@@ -1,0 +1,22 @@
+<group name="local,lab,">
+
+  <rule id="100100" level="10">
+    <if_sid>5402,5403</if_sid>
+    <description>Lab: sudo to root executed</description>
+    <mitre><id>T1548.003</id></mitre>
+  </rule>
+
+  <rule id="100101" level="10">
+    <if_sid>5902</if_sid>
+    <description>Lab: new local user account created</description>
+    <mitre><id>T1136.001</id></mitre>
+  </rule>
+
+  <rule id="100102" level="12" frequency="4" timeframe="60">
+    <if_matched_sid>5710</if_matched_sid>
+    <same_source_ip />
+    <description>Lab: repeated SSH login attempts with invalid users from same source</description>
+    <mitre><id>T1110</id></mitre>
+  </rule>
+
+</group>
